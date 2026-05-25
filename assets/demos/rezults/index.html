@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rezultatele agregate ale rulărilor experimentale</title>
+  <style>
+    :root {
+      --sat-bg: #080313;
+      --sat-panel: rgba(24, 14, 43, 0.80);
+      --sat-panel-strong: rgba(30, 18, 58, 0.93);
+      --sat-text: #fbf7ff;
+      --sat-muted: #cfc3e8;
+      --sat-red: #c084fc;
+      --sat-red-soft: rgba(192, 132, 252, 0.16);
+      --sat-blue: #a78bfa;
+      --sat-violet: #e879f9;
+      --sat-border: rgba(226, 212, 255, 0.16);
+      --sat-shadow: 0 20px 60px rgba(4, 0, 14, 0.48);
+      --sat-grid: rgba(226, 212, 255, 0.07);
+      --bar-cdcl-top: #b79cff;
+      --bar-cdcl-bottom: #6d46c7;
+      --bar-dpll-top: #d8a5ef;
+      --bar-dpll-bottom: #843c99;
+      --bar-walksat-top: #cfa3f5;
+      --bar-walksat-bottom: #8b5bd1;
+      --bar-probsat-top: #c9a3ef;
+      --bar-probsat-bottom: #7444b5;
+      --animation: 760ms;
+      --labels-height: clamp(66px, 9.2cqw, 86px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--sat-bg);
+      color: var(--sat-text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .slide {
+      position: relative;
+      isolation: isolate;
+      width: min(98vw, 1040px);
+      height: min(96vh, 620px);
+      overflow: hidden;
+      border-radius: clamp(13px, 2.6vmin, 24px);
+      border: 1px solid var(--sat-border);
+      background:
+        radial-gradient(circle at 18% 14%, rgba(167, 139, 250, 0.19), transparent 29%),
+        radial-gradient(circle at 84% 28%, rgba(232, 121, 249, 0.13), transparent 30%),
+        linear-gradient(120deg, rgba(8, 3, 19, 0.97), rgba(10, 4, 28, 0.98));
+      box-shadow: var(--sat-shadow);
+      padding: clamp(12px, 2.4vmin, 24px);
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: clamp(5px, 1.15vmin, 12px);
+      container-type: inline-size;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .38;
+      background-image:
+        radial-gradient(circle at 14% 19%, rgba(243,232,255,.28) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 82% 14%, rgba(243,232,255,.24) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 73% 72%, rgba(192,132,252,.24) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 28% 82%, rgba(167,139,250,.22) 0 1px, transparent 1.8px);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: clamp(4px, 1.25cqw, 11px);
+      height: clamp(1px, .26cqw, 2.5px);
+      border-radius: 999px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(192,132,252,.58), rgba(255,255,255,.26), rgba(232,121,249,.44), transparent);
+      box-shadow: 0 0 14px rgba(192,132,252,.24);
+    }
+
+    header { text-align: center; padding-top: clamp(3px, .7cqw, 8px); }
+
+    h1 {
+      margin: 0;
+      color: var(--sat-text);
+      font-size: clamp(15px, 2.35cqw, 25px);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      font-weight: 820;
+    }
+
+    .subtitle {
+      margin: clamp(3px, .9cqw, 7px) 0 0;
+      color: var(--sat-muted);
+      font-size: clamp(7px, .95cqw, 10px);
+      font-weight: 600;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      min-width: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: clamp(5px, 1.2cqw, 10px);
+    }
+
+    .tabs {
+      min-width: 0;
+      display: flex;
+      gap: clamp(3px, .75cqw, 7px);
+    }
+
+    .tab-btn {
+      border: 1px solid var(--sat-border);
+      border-radius: clamp(7px, 1.35cqw, 12px);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sat-muted);
+      padding: clamp(4px, 1.25cqw, 9px) clamp(5px, 1.7cqw, 13px);
+      cursor: pointer;
+      font: 720 clamp(9px, 1.25cqw, 13px) Inter, Arial, sans-serif;
+      white-space: nowrap;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+
+    .tab-btn:hover {
+      color: #f3e8ff;
+      border-color: rgba(192,132,252,.34);
+      background: rgba(126,34,206,.12);
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      border-color: rgba(192,132,252,.42);
+      background: rgba(126,34,206,.24);
+      box-shadow: 0 0 12px rgba(192,132,252,.08);
+    }
+
+    .scale-box {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: clamp(3px, .65cqw, 6px);
+      color: var(--sat-muted);
+      font: 700 clamp(8px, 1.05cqw, 11px) Inter, Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .switch-label { color: rgba(207,195,232,.66); transition: color .2s ease; }
+    .switch-label.active { color: #f3e8ff; }
+
+    .switch {
+      position: relative;
+      width: clamp(27px, 5.9cqw, 45px);
+      height: clamp(15px, 3.1cqw, 24px);
+      display: inline-block;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: rgba(126,34,206,.17);
+      border: 1px solid rgba(192,132,252,.34);
+      border-radius: 999px;
+      transition: .22s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: calc(100% - 6px);
+      aspect-ratio: 1;
+      left: 3px;
+      top: 3px;
+      background: radial-gradient(circle at 35% 32%, #e879f9 34%, #a855f7 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(192,132,252,.42);
+      transition: .22s ease;
+    }
+
+    .switch input:checked + .slider { background: rgba(126,34,206,.35); }
+    .switch input:checked + .slider::before { transform: translateX(calc(clamp(27px, 5.9cqw, 45px) - clamp(15px, 3.1cqw, 24px))); }
+
+    .chart-card {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: var(--sat-panel);
+      border: 1px solid var(--sat-border);
+      border-radius: clamp(11px, 2.5cqw, 22px);
+      box-shadow: 0 18px 46px rgba(4, 0, 14, 0.38);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .chart-header {
+      padding: clamp(6px, 1.6cqw, 12px) clamp(8px, 2cqw, 15px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, rgba(126,34,206,.18), rgba(255,255,255,.025));
+      border-bottom: 1px solid var(--sat-border);
+    }
+
+    .chart-title {
+      margin: 0;
+      color: var(--sat-text);
+      font-size: clamp(16px, 2.35cqw, 25px);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .chart-meta {
+      margin-top: clamp(2px, .45cqw, 4px);
+      color: var(--sat-muted);
+      font: 600 clamp(8px, 1cqw, 11px) Inter, Arial, sans-serif;
+    }
+
+    .pill {
+      flex-shrink: 0;
+      border: 1px solid rgba(192,132,252,.37);
+      background: rgba(126,34,206,.16);
+      padding: clamp(3px, .75cqw, 6px) clamp(5px, 1.2cqw, 9px);
+      border-radius: 999px;
+      color: #f3e8ff;
+      font: 650 clamp(8px, 1.05cqw, 11px) Inter, Arial, sans-serif;
+    }
+
+    .chart-body {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: clamp(5px, 1.15cqw, 10px);
+      padding: clamp(6px, 1.7cqw, 13px) clamp(7px, 1.7cqw, 14px) clamp(6px, 1.3cqw, 10px);
+    }
+
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 7px;
+      color: var(--sat-muted);
+      font: 650 clamp(8px, 1cqw, 11px) Inter, Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .right-note { text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+    .plot {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: clamp(27px, 5.5cqw, 43px) minmax(0, 1fr);
+      gap: clamp(3px, .8cqw, 7px);
+      padding-top: clamp(14px, 2.1cqw, 24px);
+    }
+
+    .axis {
+      height: calc(100% - var(--labels-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-right: 3px;
+      color: rgba(207,195,232,.72);
+      font: 500 clamp(8px, .95cqw, 11px) Inter, Arial, sans-serif;
+    }
+
+    .graph-area {
+      position: relative;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: clamp(12px, 2.3cqw, 28px);
+      padding: clamp(4px, .7cqw, 8px) clamp(2px, .7cqw, 5px) 0;
+    }
+
+    .guides {
+      position: absolute;
+      inset: 0 0 var(--labels-height);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .guide { height: 1px; background: var(--sat-grid); }
+
+    .bar-slot {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      color: inherit;
+      font: inherit;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      height: 100%;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) var(--labels-height);
+      border-radius: clamp(8px, 1.1cqw, 12px);
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .bar-slot:hover,
+    .bar-slot:focus-visible,
+    .bar-slot.is-focused {
+      background: rgba(192,132,252,.075);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .bar-stage {
+      min-height: 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .value {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--height) + clamp(4px, .8cqw, 7px));
+      transform: translateX(-50%);
+      opacity: 0;
+      color: var(--sat-text);
+      font: 820 clamp(10px, 1.35cqw, 15px) Inter, Arial, sans-serif;
+      white-space: nowrap;
+      padding: clamp(2px, .35cqw, 4px) clamp(4px, .65cqw, 7px);
+      border-radius: 999px;
+      background: rgba(8, 3, 19, .68);
+      border: 1px solid rgba(226,212,255,.12);
+      box-shadow: 0 8px 18px rgba(4,0,14,.28);
+      animation: valueIn 400ms ease forwards;
+      animation-delay: calc(var(--delay) + 310ms);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bar {
+      width: min(clamp(30px, 8cqw, 86px), 78%);
+      height: 0;
+      border-radius: clamp(4px, 1.2cqw, 9px) clamp(4px, 1.2cqw, 9px) 2px 2px;
+      border: 1px solid rgba(243,232,255,.19);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 12px rgba(126,34,206,.08);
+      animation: grow var(--animation) cubic-bezier(.18,.88,.22,1) forwards;
+      animation-delay: var(--delay);
+      transition: filter .18s ease, box-shadow .18s ease;
+    }
+
+    .bar-slot:hover .value,
+    .bar-slot:focus-visible .value,
+    .bar-slot.is-focused .value {
+      background: rgba(30, 18, 58, .94);
+      border-color: rgba(192,132,252,.38);
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    .bar-slot:hover .bar,
+    .bar-slot:focus-visible .bar,
+    .bar-slot.is-focused .bar {
+      filter: brightness(1.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 20px rgba(192,132,252,.16);
+    }
+
+    .bar.cdcl { background: linear-gradient(180deg, var(--bar-cdcl-top), var(--bar-cdcl-bottom)); }
+    .bar.dpll { background: linear-gradient(180deg, var(--bar-dpll-top), var(--bar-dpll-bottom)); }
+    .bar.walksat { background: linear-gradient(180deg, var(--bar-walksat-top), var(--bar-walksat-bottom)); }
+    .bar.probsat { background: linear-gradient(180deg, var(--bar-probsat-top), var(--bar-probsat-bottom)); }
+
+    .solver-info {
+      border-top: 1px solid rgba(226,212,255,.12);
+      margin-top: clamp(3px, .7cqw, 6px);
+      padding-top: clamp(4px, .8cqw, 7px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: clamp(2px, .35cqw, 4px);
+      text-align: center;
+      line-height: 1.08;
+    }
+
+    .solver {
+      color: #f0e7ff;
+      font-size: clamp(9px, 1.2cqw, 13px);
+      font-weight: 720;
+    }
+
+    .success-rate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .28em;
+      padding: clamp(2px, .45cqw, 4px) clamp(4px, .85cqw, 7px);
+      border: 1px solid rgba(226,212,255,.18);
+      border-radius: 999px;
+      background: rgba(126,34,206,.22);
+      color: #f3e8ff;
+      font: 750 clamp(7px, .92cqw, 10px) Inter, Arial, sans-serif;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: inset 0 0 14px rgba(255,255,255,.035), 0 0 16px rgba(192,132,252,.08);
+    }
+
+    .success-rate strong {
+      display: inline-block;
+      min-width: 3.4em;
+      padding: .12em .34em;
+      border-radius: 999px;
+      background: rgba(251,247,255,.11);
+      color: #ffffff;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .fastest-badge {
+      color: #d8b4fe;
+      font: 720 clamp(5.5px, .68cqw, 7.5px) Inter, Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .055em;
+      white-space: nowrap;
+    }
+
+    .summary {
+      border-top: 1px solid rgba(226,212,255,.13);
+      padding: clamp(5px, 1.2cqw, 9px) 2px 0;
+      color: var(--sat-muted);
+      font: 500 clamp(8px, 1.05cqw, 11.5px) Inter, Arial, sans-serif;
+      line-height: 1.35;
+    }
+
+    .summary strong { color: #d8b4fe; font-weight: 750; }
+
+    .footer {
+      display: grid;
+      gap: clamp(3px, .8cqw, 7px);
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(7px, 2.1cqw, 17px);
+      color: var(--sat-muted);
+      font: 540 clamp(8px, 1.05cqw, 12px) Inter, Arial, sans-serif;
+    }
+
+    .legend-item { display: flex; align-items: center; gap: clamp(3px, .75cqw, 6px); }
+    .swatch { width: clamp(6px, 1.35cqw, 11px); aspect-ratio: 1; border-radius: 2px; }
+    .swatch.cdcl { background: var(--bar-cdcl-top); }
+    .swatch.dpll { background: var(--bar-dpll-top); }
+    .swatch.walksat { background: var(--bar-walksat-top); }
+    .swatch.probsat { background: var(--bar-probsat-top); }
+
+    .source-note {
+      color: rgba(207,195,232,.7);
+      text-align: center;
+      font: 500 clamp(7px, .9cqw, 9.5px) Inter, Arial, sans-serif;
+      line-height: 1.25;
+    }
+
+    @keyframes grow {
+      from { height: 0; opacity: .4; }
+      to { height: var(--height); opacity: 1; }
+    }
+    @keyframes valueIn {
+      from { opacity: 0; transform: translate(-50%, 4px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    @container (max-width: 460px) {
+      .subtitle, .chart-meta, .source-note { display: none; }
+      .slide { gap: 7px; padding: 9px; border-radius: 11px; }
+      .controls { gap: 4px; }
+      .tab-btn { letter-spacing: 0; }
+      .scale-box > span:first-child { display: none; }
+      .summary { line-height: 1.2; }
+      .fastest-badge { display: none; }
+      .success-rate { letter-spacing: 0; }
+    }
+
+    @container (max-width: 350px) {
+      h1 { font-size: 13px; }
+      .pill { display: none; }
+      .summary { font-size: 5.8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar { animation: none; height: var(--height); }
+      .value { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slide" aria-label="Grafice ale rezultatelor experimentale SAT">
+    <header>
+      <h1>Rezultatele agregate ale rulărilor experimentale</h1>
+      <p class="subtitle">Comparație după timpul mediu de execuție · secunde</p>
+    </header>
+
+    <section class="controls">
+      <div class="tabs" role="tablist" aria-label="Moduri de generare">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="planted">Planted SAT</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="forced">Forced UNSAT</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="random">Random</button>
+      </div>
+      <div class="scale-box">
+        <span>Scală:</span>
+        <span id="linearLabel" class="switch-label active">Naturală</span>
+        <label class="switch">
+          <input id="scaleToggle" type="checkbox" aria-label="Schimbă scala între naturală și logaritmică">
+          <span class="slider"></span>
+        </label>
+        <span id="logLabel" class="switch-label">Log.</span>
+      </div>
+    </section>
+
+    <section id="chartMount" class="chart-card" aria-live="polite"></section>
+
+    <footer class="footer">
+      <div class="legend" aria-label="Legendă solveri">
+        <span class="legend-item"><i class="swatch cdcl"></i>CDCL</span>
+        <span class="legend-item"><i class="swatch dpll"></i>DPLL</span>
+        <span class="legend-item"><i class="swatch walksat"></i>WalkSAT</span>
+        <span class="legend-item"><i class="swatch probsat"></i>ProbSAT</span>
+      </div>
+      <div class="source-note">Rata succesului = (SAT + UNSAT) / rulări totale. Valorile deasupra barelor reprezintă timpul mediu (s).</div>
+    </footer>
+  </main>
+
+  <script>
+    const groups = {
+      planted: {
+        title: 'Planted SAT', runs: '350 rulări',
+        summary: 'Cel mai mic timp mediu: <strong>ProbSAT — 0.0166287 s</strong>',
+        solvers: [
+          { name: 'CDCL', short: 'CDCL', key: 'cdcl', value: 1.2707397, solved: 338, total: 350 },
+          { name: 'DPLL', short: 'DPLL', key: 'dpll', value: 0.9737369, solved: 239, total: 350 },
+          { name: 'WalkSAT', short: 'Walk<br>SAT', key: 'walksat', value: 0.0202914, solved: 350, total: 350 },
+          { name: 'ProbSAT', short: 'Prob<br>SAT', key: 'probsat', value: 0.0166287, solved: 350, total: 350, best: true }
+        ]
+      },
+      forced: {
+        title: 'Forced UNSAT', runs: '200 rulări',
+        summary: 'Cel mai mic timp mediu: <strong>DPLL — 0.0008563 s</strong>',
+        solvers: [
+          { name: 'CDCL', short: 'CDCL', key: 'cdcl', value: 0.0073914, solved: 200, total: 200 },
+          { name: 'DPLL', short: 'DPLL', key: 'dpll', value: 0.0008563, solved: 120, total: 200, best: true }
+        ]
+      },
+      random: {
+        title: 'Random', runs: '180 rulări',
+        summary: 'Cel mai mic timp mediu: <strong>ProbSAT — 0.4335504 s</strong>',
+        solvers: [
+          { name: 'CDCL', short: 'CDCL', key: 'cdcl', value: 0.5906998, solved: 177, total: 180 },
+          { name: 'DPLL', short: 'DPLL', key: 'dpll', value: 4.6968561, solved: 161, total: 180 },
+          { name: 'WalkSAT', short: 'Walk<br>SAT', key: 'walksat', value: 0.4417882, solved: 105, total: 180 },
+          { name: 'ProbSAT', short: 'Prob<br>SAT', key: 'probsat', value: 0.4335504, solved: 105, total: 180, best: true }
+        ]
+      }
+    };
+
+    let currentTab = 'planted';
+    let currentScale = 'linear';
+    const mount = document.getElementById('chartMount');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const scaleToggle = document.getElementById('scaleToggle');
+    const linearLabel = document.getElementById('linearLabel');
+    const logLabel = document.getElementById('logLabel');
+
+    const formatValue = value => value.toFixed(7);
+    const axisLabel = value => value >= 1 ? value.toFixed(2) : value >= .01 ? value.toFixed(3) : value >= .001 ? value.toFixed(4) : value.toFixed(5);
+    const linearHeight = (value, max) => max ? value / max * 100 : 0;
+    const logHeight = (value, min, max) => {
+      if (min === max) return 100;
+      return 9 + ((Math.log10(value) - Math.log10(min)) / (Math.log10(max) - Math.log10(min))) * 91;
+    };
+    const linearTicks = max => [max, max * .75, max * .5, max * .25, 0];
+    const logTicks = (min, max) => [1, .75, .5, .25, 0].map(f => Math.pow(10, Math.log10(min) + (Math.log10(max) - Math.log10(min)) * f));
+    const withHeadroom = max => max * 1.18;
+
+    function renderChart() {
+      const group = groups[currentTab];
+      const values = group.solvers.map(s => s.value);
+      const max = Math.max(...values);
+      const min = Math.min(...values.filter(v => v > 0));
+      const visualMax = withHeadroom(max);
+      const ticks = currentScale === 'linear' ? linearTicks(visualMax) : logTicks(min, visualMax);
+      const bars = group.solvers.map((solver, i) => {
+        const height = currentScale === 'linear' ? linearHeight(solver.value, visualMax) : logHeight(solver.value, min, visualMax);
+        const success = (solver.solved / solver.total) * 100;
+        const successText = success === 100 ? '100%' : `${success.toFixed(1)}%`;
+        return `<button class="bar-slot ${solver.best ? 'best' : ''}" type="button" style="--height:${height}%; --delay:${95 + i * 78}ms" aria-label="${solver.name}: ${formatValue(solver.value)} secunde, rata succesului ${successText}">
+          <div class="bar-stage"><span class="value">${formatValue(solver.value)} s</span><span class="bar ${solver.key}"></span></div>
+          <span class="solver-info">
+            <span class="solver">${solver.short}</span>
+            <span class="success-rate">Rată succes <strong>${successText}</strong></span>
+            ${solver.best ? '<span class="fastest-badge">cel mai rapid</span>' : ''}
+          </span>
+        </button>`;
+      }).join('');
+      mount.innerHTML = `<div class="chart-header"><div><h2 class="chart-title">${group.title}</h2><div class="chart-meta">Timp mediu de execuție pentru solveri</div></div><span class="pill">${group.runs}</span></div>
+        <div class="chart-body"><div class="row-top"><span>Timp mediu (s)</span><span class="right-note">Scală ${currentScale === 'linear' ? 'naturală' : 'logaritmică'}</span></div>
+        <div class="plot"><div class="axis">${ticks.map(t => `<span>${axisLabel(t)}</span>`).join('')}</div>
+        <div class="graph-area" style="--cols:${group.solvers.length}"><div class="guides"><span class="guide"></span><span class="guide"></span><span class="guide"></span><span class="guide"></span><span class="guide"></span></div>${bars}</div></div>
+        <div class="summary">${group.summary}</div></div>`;
+      mount.querySelectorAll('.bar-slot').forEach(slot => {
+        slot.addEventListener('click', () => {
+          mount.querySelectorAll('.bar-slot').forEach(item => item.classList.toggle('is-focused', item === slot));
+        });
+      });
+    }
+
+    tabButtons.forEach(btn => btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      tabButtons.forEach(tab => { const active = tab === btn; tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); });
+      renderChart();
+    }));
+    scaleToggle.addEventListener('change', () => {
+      currentScale = scaleToggle.checked ? 'log' : 'linear';
+      linearLabel.classList.toggle('active', currentScale === 'linear');
+      logLabel.classList.toggle('active', currentScale === 'log');
+      renderChart();
+    });
+    renderChart();
+  </script>
+</body>
+</html>

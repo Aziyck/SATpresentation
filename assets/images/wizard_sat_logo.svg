@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 512 512"
+   width="512"
+   height="512"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg12"
+   sodipodi:docname="wizard_sat_logo copy 2.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview12"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.90610488"
+     inkscape:cx="262.11094"
+     inkscape:cy="247.76381"
+     inkscape:window-width="1512"
+     inkscape:window-height="856"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg12" />
+  <title
+     id="title">Wizard SAT Logo</title>
+  <desc
+     id="desc">A simple wizard hat logo with a glowing SAT badge and logical spark.</desc>
+  <defs
+     id="defs6">
+    <linearGradient
+       id="linearGradient15"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#f5c84b;stop-opacity:1;"
+         offset="0.47887325"
+         id="stop15" />
+      <stop
+         style="stop-color:#fefcf4;stop-opacity:0;"
+         offset="0.66725355"
+         id="stop16" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient13"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#f8c95c;stop-opacity:1;"
+         offset="0.45246473"
+         id="stop13" />
+      <stop
+         style="stop-color:#fceec6;stop-opacity:1;"
+         offset="0.81690139"
+         id="stop14" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient10"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#f5c84b;stop-opacity:1;"
+         offset="0.54577464"
+         id="stop10" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0.82218307"
+         id="stop11" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient8"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#f5c84b;stop-opacity:1;"
+         offset="0.46478873"
+         id="stop8" />
+      <stop
+         style="stop-color:#fffffa;stop-opacity:0.83490568;"
+         offset="0.54753524"
+         id="stop9" />
+    </linearGradient>
+    <linearGradient
+       id="hat"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0%"
+         stop-color="#30245f"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#6651c7"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="brim"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0">
+      <stop
+         offset="0%"
+         stop-color="#251c50"
+         id="stop3" />
+      <stop
+         offset="100%"
+         stop-color="#4f3ca5"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="gold"
+       x1="215.50061"
+       y1="210.97467"
+       x2="303.06101"
+       y2="298.53507"
+       gradientTransform="matrix(0.81099636,0,0,0.78222372,41.113368,28.826739)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#fff0a0"
+         id="stop5" />
+      <stop
+         offset="100%"
+         stop-color="#f5b83d"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient8"
+       id="linearGradient9"
+       x1="249.70149"
+       y1="409.64038"
+       x2="249.70148"
+       y2="198.5233"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient10"
+       id="linearGradient11"
+       x1="169.38974"
+       y1="444.92648"
+       x2="315.98303"
+       y2="200.95425"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient13"
+       id="linearGradient14"
+       x1="384.06873"
+       y1="223.48134"
+       x2="454.94592"
+       y2="223.48134"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient15"
+       id="linearGradient16"
+       x1="249.66197"
+       y1="434.75296"
+       x2="249.66197"
+       y2="646.47351"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <!-- Logical sparkle -->
+  <path
+     d="m 387.86272,198.39521 30.00498,10.90343 26.72575,-17.46192 -10.90344,30.00497 17.46193,26.72575 -30.00498,-10.90343 -26.72575,17.46193 10.90344,-30.00498 z"
+     fill="#f5c84b"
+     id="path6"
+     style="display:inline;stroke:#171231;stroke-width:3.062;stroke-dasharray:none;stroke-opacity:1;fill:url(#linearGradient14);fill-opacity:1" />
+  <circle
+     cx="419.66824"
+     cy="244.50751"
+     r="7"
+     fill="#f5c84b"
+     id="circle6"
+     style="display:none" />
+  <circle
+     cx="420"
+     cy="191"
+     r="6"
+     fill="#f5c84b"
+     id="circle7"
+     style="display:none" />
+  <!-- Wizard hat cone -->
+  <path
+     d="M104 338            C155 298 194 234 223 164            C240 123 259 87 290 58            C298 126 331 158 356 182            C326 184 303 181 283 173            C304 221 333 272 382 338            Z"
+     fill="url(#hat)"
+     stroke="#171231"
+     stroke-width="12"
+     stroke-linejoin="round"
+     id="path7" />
+  <!-- SAT badge on hat -->
+  <path
+     d="m 219.35495,207.234 q 32.0342,-20.85279 64.0684,0 l -4.92834,44.02257 q -27.10586,16.21884 -54.21173,0 z"
+     fill="url(#gold)"
+     stroke="#171231"
+     stroke-width="6.37184"
+     id="path8"
+     style="fill:url(#gold)" />
+  <text
+     text-anchor="middle"
+     font-family="Arial, Helvetica, sans-serif"
+     font-size="39px"
+     font-weight="700"
+     fill="#24184d"
+     id="text8"
+     style="font-style:normal;font-variant:normal;font-weight:900;font-stretch:normal;font-size:39px;font-family:'Cinzel Decorative';-inkscape-font-specification:'Cinzel Decorative, Heavy';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:9.67316px;text-anchor:middle;fill:#24184d;stroke:url(#linearGradient16);stroke-width:1.08682;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     transform="matrix(1.2443318,0,0,1.1457958,-59.032199,-186.92499)"><textPath
+       xlink:href="#path14"
+       startOffset="50%"
+       id="textPath14"
+       style="stroke:url(#linearGradient16)">WIZSAT</textPath></text>
+  <!-- Hat band -->
+  <path
+     d="m 143.00172,304.87575 c 76.8998,-21.8639 138.13447,-22.73419 215.03427,-0.87029 l 21.7641,37.89404 c -91.4092,21.20135 -182.8184,21.20135 -274.22759,0 z"
+     fill="#f5c84b"
+     stroke="#171231"
+     stroke-width="10.3993"
+     stroke-linejoin="round"
+     id="path9"
+     sodipodi:nodetypes="ccccc"
+     style="fill:url(#linearGradient11);fill-opacity:1" />
+  <path
+     d="m 146.83138,312.14199 c 71.64536,-19.67198 125.68185,-22.77279 205.73998,-1.48568"
+     fill="none"
+     stroke="#fff0a0"
+     stroke-width="5.37715"
+     stroke-linecap="round"
+     id="path10"
+     sodipodi:nodetypes="cc"
+     style="display:none;fill:none;stroke:url(#linearGradient9)" />
+  <!-- Brim -->
+  <path
+     d="m 72,358 c 0,-25 82,-42 184,-42 102,0 184,17 184,42 0,26 -82,44 -184,44 C 154,402 72,384 72,358 Z"
+     fill="url(#brim)"
+     stroke="#171231"
+     stroke-width="12"
+     id="path11"
+     style="display:inline;fill:#5644a8;fill-opacity:1" />
+  <path
+     d="m 110.51886,358.87028 c 76.83271,15.93421 125.0247,17.50655 167.05066,17.16905 41.15799,-0.33053 108.19541,-6.76089 122.38221,-17.16906"
+     fill="none"
+     stroke="#7e69df"
+     stroke-width="7"
+     stroke-linecap="round"
+     id="path12"
+     style="display:none;fill:none;stroke:#9688d4;stroke-opacity:1"
+     sodipodi:nodetypes="csc" />
+  <!-- Tiny CNF-like glyphs -->
+  <ellipse
+     style="display:inline;fill:#1c173a;fill-opacity:1;stroke:#171231;stroke-width:2.4325;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
+     id="path13"
+     ry="17.6103"
+     rx="146.58281"
+     cy="368.49014"
+     cx="253.65663" />
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:41.3464px;line-height:0;font-family:'Cinzel Decorative';-inkscape-font-specification:'Cinzel Decorative, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;letter-spacing:8.13146px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:middle;display:inline;fill:#1c173a;fill-opacity:1;stroke:#171231;stroke-width:2.19984;stroke-linecap:round;stroke-opacity:1"
+     x="263.97946"
+     y="233.87093"
+     id="text14"
+     inkscape:transform-center-x="58.063297"
+     inkscape:transform-center-y="-9.808006"
+     transform="scale(0.95434199,1.0478424)"><tspan
+       sodipodi:role="line"
+       id="tspan14"
+       x="268.0452"
+       y="233.87093"
+       style="stroke-width:2.19984">w</tspan></text>
+  <path
+     style="display:none;fill:none;fill-opacity:1;stroke:#171231;stroke-width:1.5187;stroke-linecap:round;stroke-opacity:1"
+     d="m 31.725198,488 c 0,0 197.299122,163.69641 450.274802,0"
+     id="path14"
+     sodipodi:nodetypes="cc" />
+</svg>

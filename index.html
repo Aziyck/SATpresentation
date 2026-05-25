@@ -1,43 +1,596 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-		/>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Proiect de an — SAT Solver</title>
 
-		<title>reveal.js</title>
+    <link rel="stylesheet" href="dist/reset.css" />
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/night.css" />
+    <link rel="stylesheet" href="dist/plugin/highlight/monokai.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body>
+    <canvas id="constellation-bg" aria-hidden="true"></canvas>
+    <div class="bg-soft-glow" aria-hidden="true"></div>
+    <div class="red-thread" aria-hidden="true">
+      <span class="thread-line"></span>
+      <span class="thread-node"></span>
+    </div>
+    <img class="deck-logo" src="assets/images/wizard_sat_logo.svg" alt="SAT Solver logo" />
 
-		<link rel="stylesheet" href="dist/reset.css" />
-		<link rel="stylesheet" href="dist/reveal.css" />
-		<link rel="stylesheet" href="dist/theme/black.css" />
+    <div class="reveal sat-deck">
+      <div class="slides">
+        <!-- Slide transition: zoom in, convex out -->
+        <section class="title-slide" data-thread="0.02" data-transition="zoom-in convex-out">
+          <p class="eyebrow fragment fade-down">Proiect de an · SAT Solver</p>
+          <h1 class="r-fit-text">Analiza complexității și compararea algoritmilor SAT</h1>
+          <h3>în rezolvarea problemelor combinatoriale</h3>
+          <div class="title-meta fragment fade-up">
+            <span>Borș Alexandru</span>
+            <span>Guranda Vadim</span>
+            <span>ASEM · Informatică aplicată · 2026</span>
+          </div>
+          <p class="subtitle fragment fade-up">De la problema P versus NP la analiza și compararea solverelor SAT</p>
+          <aside class="notes">
+            Se introduce tema și se anunță legătura dintre teoria complexității și aplicația implementată.
+          </aside>
+        </section>
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="dist/plugin/highlight/monokai.css" />
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
-			</div>
-		</div>
+        <!-- Slide transition: zoom in, convex out -->
+        <section>
+          <section class="demo-slide puzzle-focus-slide" data-demo="assets/demos/puzzle/index.html" data-thread="0.08" data-transition="zoom-in convex-out">
+            <div class="puzzle-focus-layout">
+              <div class="puzzle-focus-copy">
+                <div class="slide-kicker">Introducere</div>
+                <h2>Puzzle-ul introductiv</h2>
+                <p class="lead">O solu&#539;ie poate fi verificat&#259; eficient, în timp ce determinarea acesteia poate deveni dificil&#259;.</p>
+              </div>
+              <div class="demo-panel puzzle-focus-panel">
+                <iframe class="demo-frame puzzle-focus-frame" data-src="assets/demos/puzzle/index.html" data-preload title="Puzzle introductiv"></iframe>
+              </div>
+            </div>
+            <aside class="notes">Acest slide este hook-ul: verificarea solu&#539;iei este u&#537;oar&#259;, dar construirea ei poate fi mult mai grea.</aside>
+          </section>
+        </section>
 
-		<script src="dist/reveal.js"></script>
-		<script src="dist/plugin/notes.js"></script>
-		<script src="dist/plugin/markdown.js"></script>
-		<script src="dist/plugin/highlight.js"></script>
-		<script>
-			// More info about initialization & config:
-			// - https://revealjs.com/initialization/
-			// - https://revealjs.com/config/
-			Reveal.initialize({
-				hash: true,
+        <!-- Slide transition: zoom in, convex out -->
+        <section data-thread="0.15" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Fundament teoretic</div>
+          <h2>Problema P versus NP</h2>
+          <div class="split-45-55">
+            <div class="glass-card fragment fade-right">
+              <h3>Ideea centrală</h3>
+              <ul>
+                <li><strong>P</strong> — probleme rezolvabile eficient.</li>
+                <li><strong>NP</strong> — probleme cu soluții verificabile eficient.</li>
+                <li>Întrebarea deschisă: <strong>P ≟ NP</strong></li>
+              </ul>
+              <p class="callout">Verificarea eficientă a unei soluții nu implică, în mod necesar, determinarea eficientă a acesteia.</p>
+            </div>
+            <div class="visual-card fragment zoom-in">
+              <img src="assets/images/clase_complexitate.svg" alt="Diagrama claselor de complexitate și poziția SAT" />
+            </div>
+          </div>
+        </section>
 
-				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
-			});
-		</script>
-	</body>
+        <!-- Slide transition: zoom in, convex out -->
+        <section class="cook-levin-slide" data-demo="assets/demos/cook-levin/index.html" data-thread="0.22" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">SAT ca limbaj comun</div>
+          <h2>Rolul problemei SAT</h2>
+          <div class="cook-levin-layout">
+            <div class="glass-card cook-levin-copy fragment fade-up">
+              <h3>Teorema Cook&ndash;Levin</h3>
+              <p class="cook-levin-thesis">stabile&#537;te c&#259; SAT este prima problem&#259; NP-complet&#259;. Orice problem&#259; din NP poate fi redus&#259; polinomial la SAT, iar o solu&#539;ie SAT poate fi verificat&#259; eficient.</p>
+              <ul class="cook-levin-points">
+                <li>
+                  Formal, ideea poate fi exprimată astfel:
+                  <div class="inline-formula">
+                    ∀L ∈ NP, &nbsp; L ≤<sub>p</sub> SAT
+                  </div>
+                </li>
+                <li>
+                O consecință importantă poate fi exprimată astfel:
+                <div class="inline-formula">
+                  <span>SAT rezolvat rapid</span>
+                  <span class="formula-arrow">⟹</span>
+                  <span>toate problemele din NP rezolvate rapid</span>
+                </div>
+              </li>
+              </ul>
+            </div>
+            <div class="visual-card cook-levin-card fragment fade-left">
+              <iframe class="demo-frame cook-levin-frame" data-src="assets/demos/cook-levin/index.html" data-preload title="Vizual Cook-Levin"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section class="problem-cards-slide" data-thread="0.29" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Codificare</div>
+          <h2>Problemele codificate în SAT</h2>
+          <p class="small-note">Fiecare problemă este exprimată prin variabile booleene și clauze CNF, apoi transmisă către un solver SAT.</p>
+
+          <div class="problem-card-grid fragment fade-up">
+            <div class="problem-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Sudoku: vezi codificarea SAT">
+              <div class="problem-card-inner">
+                <div class="problem-card-face problem-card-front">
+                  <div class="problem-front-tag">Grid</div>
+
+                  <div class="problem-front-visual">
+                    <img src="assets/images/sudoku.png" alt="Sudoku" />
+                  </div>
+
+                  <div class="problem-front-title">
+                    <h3>Sudoku</h3>
+                    <p>Constrângeri → CNF</p>
+                  </div>
+                </div>
+
+                <div class="problem-card-face problem-card-back">
+                  <div class="problem-back-header">
+                    <span class="problem-tag">Grid</span>
+                    <h3>Sudoku</h3>
+                  </div>
+
+                  <div class="problem-formula">
+                    <span>Variabilă SAT</span>
+                    <code>x(r,c,v)</code>
+                  </div>
+
+                  <div class="problem-rules">
+                    <div class="problem-rule">
+                      
+                      <p>Celula <code>(r,c)</code> primește valoarea <code>v</code></p>
+                    </div>
+                    <div class="problem-rule">
+                      
+                      <p>Unicitate pe rând, coloană și bloc</p>
+                    </div>
+                  </div>
+
+                  <div class="problem-card-footer">Constrângeri formale → CNF</div>
+                </div>
+              </div>
+            </div>
+            <div class="problem-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="N-Queens: vezi codificarea SAT">
+              <div class="problem-card-inner">
+                <div class="problem-card-face problem-card-front">
+                  <div class="problem-front-tag">Grid</div>
+
+                  <div class="problem-front-visual">
+                    <img src="assets/images/n-queens.png" alt="N-Queens" />
+                  </div>
+
+                  <div class="problem-front-title">
+                    <h3>N-Queens</h3>
+                    <p>Poziții pe tablă → CNF</p>
+                  </div>
+                </div>
+
+                <div class="problem-card-face problem-card-back">
+                  <div class="problem-back-header">
+                    <span class="problem-tag">Grid</span>
+                    <h3>N-Queens</h3>
+                  </div>
+
+                  <div class="problem-formula">
+                    <span>Variabilă SAT</span>
+                    <code>x(row,col)</code>
+                  </div>
+
+                  <div class="problem-rules">
+                    <div class="problem-rule">
+                      
+                      <p>Există o regină pe poziția <code>(row,col)</code></p>
+                    </div>
+                    <div class="problem-rule">
+                      
+                      <p>Fără atac pe linie, coloană sau diagonală</p>
+                    </div>
+                  </div>
+
+                  <div class="problem-card-footer">Plasare pe tablă → formalizare</div>
+                </div>
+              </div>
+            </div>
+            <div class="problem-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Graph Coloring: vezi codificarea SAT">
+              <div class="problem-card-inner">
+                <div class="problem-card-face problem-card-front">
+                  <div class="problem-front-tag">Graph</div>
+
+                  <div class="problem-front-visual">
+                    <img src="assets/images/g-color.png" alt="Graph Coloring" />
+                  </div>
+
+                  <div class="problem-front-title">
+                    <h3>Graph Coloring</h3>
+                    <p>Graf → variabile SAT</p>
+                  </div>
+                </div>
+
+                <div class="problem-card-face problem-card-back">
+                  <div class="problem-back-header">
+                    <span class="problem-tag">Graph</span>
+                    <h3>Graph Coloring</h3>
+                  </div>
+
+                  <div class="problem-formula">
+                    <span>Variabilă SAT</span>
+                    <code>x(node,color)</code>
+                  </div>
+
+                  <div class="problem-rules">
+                    <div class="problem-rule">
+                      
+                      <p>Nodul primește culoarea aleasă</p>
+                    </div>
+                    <div class="problem-rule">
+                      
+                      <p>Nodurile vecine au culori diferite</p>
+                    </div>
+                  </div>
+
+                  <div class="problem-card-footer">Colorare validă → formulare CNF</div>
+                </div>
+              </div>
+            </div>
+            <div class="problem-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Hamiltonian Path: vezi codificarea SAT">
+              <div class="problem-card-inner">
+                <div class="problem-card-face problem-card-front">
+                  <div class="problem-front-tag">Graph</div>
+
+                  <div class="problem-front-visual">
+                    <img src="assets/images/hamiltonian_path.jpg" alt="Hamiltonian Path" />
+                  </div>
+
+                  <div class="problem-front-title">
+                    <h3>Hamiltonian Path</h3>
+                    <p>Drum în graf → CNF</p>
+                  </div>
+                </div>
+
+                <div class="problem-card-face problem-card-back">
+                  <div class="problem-back-header">
+                    <span class="problem-tag">Graph</span>
+                    <h3>Hamiltonian Path</h3>
+                  </div>
+
+                  <div class="problem-formula">
+                    <span>Variabilă SAT</span>
+                    <code>x(position,node)</code>
+                  </div>
+
+                  <div class="problem-rules">
+                    <div class="problem-rule">
+                      
+                      <p>Nodul ocupă o poziție în drum</p>
+                    </div>
+                    <div class="problem-rule">
+                      
+                      <p>Pozițiile consecutive trebuie să fie adiacente</p>
+                    </div>
+                  </div>
+
+                  <div class="problem-card-footer">Ordine de vizitare → formalizare</div>
+                </div>
+              </div>
+            </div>
+            <div class="problem-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Random 3-SAT: vezi codificarea SAT">
+              <div class="problem-card-inner">
+                <div class="problem-card-face problem-card-front">
+                  <div class="problem-front-tag">Formula</div>
+
+                  <div class="problem-front-visual">
+                    <img src="assets/images/3-sat.png" alt="Random 3-SAT" />
+                  </div>
+
+                  <div class="problem-front-title">
+                    <h3>Random 3-SAT</h3>
+                    <p>Clauze cu 3 literali</p>
+                  </div>
+                </div>
+
+                <div class="problem-card-face problem-card-back">
+                  <div class="problem-back-header">
+                    <span class="problem-tag">Formula</span>
+                    <h3>Random 3-SAT</h3>
+                  </div>
+
+                  <div class="problem-formula">
+                    <span>Variabilă SAT</span>
+                    <code>x₁ ... xₙ</code>
+                  </div>
+
+                  <div class="problem-rules">
+                    <div class="problem-rule">
+                      
+                      <p>Variabile booleene directe</p>
+                    </div>
+                    <div class="problem-rule">
+                      
+                      <p>Fiecare clauză are exact 3 literali</p>
+                    </div>
+                  </div>
+
+                  <div class="problem-card-footer">Benchmark SAT → evaluare solvere</div>
+                </div>
+              </div>
+            </div>
+            <div class="problem-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Clique: vezi codificarea SAT">
+              <div class="problem-card-inner">
+                <div class="problem-card-face problem-card-front">
+                  <div class="problem-front-tag">Graph</div>
+
+                  <div class="problem-front-visual">
+                    <img src="assets/images/clique.png" alt="Clique" />
+                  </div>
+
+                  <div class="problem-front-title">
+                    <h3>Clique</h3>
+                    <p>Subgraf complet → CNF</p>
+                  </div>
+                </div>
+
+                <div class="problem-card-face problem-card-back">
+                  <div class="problem-back-header">
+                    <span class="problem-tag">Graph</span>
+                    <h3>Clique</h3>
+                  </div>
+
+                  <div class="problem-formula">
+                    <span>Variabilă SAT</span>
+                    <code>x(slot,node)</code>
+                  </div>
+
+                  <div class="problem-rules">
+                    <div class="problem-rule">
+                      
+                      <p>Nodul este ales într-un slot al selecției</p>
+                    </div>
+                    <div class="problem-rule">
+                      
+                      <p>Nodurile alese trebuie să fie toate conectate</p>
+                    </div>
+                  </div>
+
+                  <div class="problem-card-footer">Selecție de noduri → subgraf complet</div>
+                </div>
+              </div>
+            </div>
+            <div class="problem-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Independent Set: vezi codificarea SAT">
+              <div class="problem-card-inner">
+                <div class="problem-card-face problem-card-front">
+                  <div class="problem-front-tag">Graph</div>
+
+                  <div class="problem-front-visual">
+                    <img src="assets/images/ind-set.png" alt="Independent Set" />
+                  </div>
+
+                  <div class="problem-front-title">
+                    <h3>Independent Set</h3>
+                    <p>Noduri independente → CNF</p>
+                  </div>
+                </div>
+
+                <div class="problem-card-face problem-card-back">
+                  <div class="problem-back-header">
+                    <span class="problem-tag">Graph</span>
+                    <h3>Independent Set</h3>
+                  </div>
+
+                  <div class="problem-formula">
+                    <span>Variabilă SAT</span>
+                    <code>x(slot,node)</code>
+                  </div>
+
+                  <div class="problem-rules">
+                    <div class="problem-rule">
+                      
+                      <p>Nodul este ales într-un slot al selecției</p>
+                    </div>
+                    <div class="problem-rule">
+                      
+                      <p>Nodurile alese nu au muchii între ele</p>
+                    </div>
+                  </div>
+
+                  <div class="problem-card-footer">Selecție de noduri → independență</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section class="demo-slide" data-demo="assets/demos/dpll/index.html" data-thread="0.36" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Solver complet</div>
+          <h2>Algoritmul DPLL</h2>
+          <div class="demo-layout solver-button-layout">
+            <div class="demo-copy">
+              <p class="lead">DPLL analizează arborele de decizii.</p>
+              <ul class="icon-list">
+                <li class="fragment fade-right">Backtracking cronologic</li>
+                <li class="fragment fade-right">Propagare unitară</li>
+                <li class="fragment fade-right">Detectarea conflictelor</li>
+                <li class="fragment fade-right">Răspuns justificat SAT / UNSAT</li>
+              </ul>
+              <div class="solver-action-card fragment fade-up">
+                <p class="callout solver-callout">Mesaj-cheie: DPLL este complet, însă poate deveni costisitor.</p>
+                <button class="demo-button solver-demo-button" onclick="openDemo('assets/demos/dpll/index.html')">Deschide demo DPLL</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section class="demo-slide" data-demo="assets/demos/cdcl/index.html" data-thread="0.43" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Solver complet optimizat</div>
+          <h2>Algoritmul CDCL</h2>
+          <div class="demo-layout solver-button-layout">
+            <div class="demo-copy">
+              <p class="lead">CDCL nu doar revine după conflict, ci învață din ele pentru a evita greșeli repetate.</p>
+              <ul class="icon-list">
+                <li class="fragment fade-right">Conflict analysis</li>
+                <li class="fragment fade-right">Clause learning</li>
+                <li class="fragment fade-right">Backjumping</li>
+                <li class="fragment fade-right">VSIDS și watched literals</li>
+              </ul>
+              <div class="solver-action-card fragment fade-up">
+                <p class="callout solver-callout">Mesaj-cheie: solverul învață din conflicte și evită repetarea acestora.</p>
+                <button class="demo-button solver-demo-button" onclick="openDemo('assets/demos/cdcl/index.html')">Deschide demo CDCL</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section class="demo-slide" data-demo="assets/demos/walksat/index.html" data-thread="0.50" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Căutare locală</div>
+          <h2>WalkSAT și ProbSAT</h2>
+          <div class="demo-layout solver-button-layout">
+            <div class="demo-copy">
+              <p class="lead">Aceste metode pornesc de la o soluție aleatoare, și o modifică pas cu pas.</p>
+              <ul class="icon-list">
+                <li class="fragment fade-right">pornire aleatoare;</li>
+                <li class="fragment fade-right">clauze nesatisfăcute;</li>
+                <li class="fragment fade-right">make / break pentru ProbSAT;</li>
+                <li class="fragment fade-right">UNKNOWN ≠ UNSAT.</li>
+              </ul>
+              <div class="solver-action-card fragment fade-up">
+                <p class="callout solver-callout">Mesaj-cheie: identific&#259; rapid solu&#539;ii SAT, dar nu certific&#259; UNSAT.</p>
+                <button class="demo-button solver-demo-button" onclick="openDemo('assets/demos/walksat/index.html')">Deschide demo WalkSAT</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section data-thread="0.57" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Partea practică</div>
+          <h2>Aplicația SAT Solver</h2>
+          <div class="split-45-55">
+            <div class="glass-card fragment fade-right">
+              <ul>
+                <li><strong>Generarea CNF</strong> pentru probleme combinatoriale;</li>
+                <li><strong>Rezolvarea</strong> cu DPLL, CDCL, WalkSAT și ProbSAT;</li>
+                <li><strong>Decodificarea</strong> soluțiilor structurate;</li>
+                <li><strong>Benchmark-uri</strong>, timeout-uri, repetări și export CSV;</li>
+                <li><strong>Vizualizarea</strong> problemelor bazate pe grafuri.</li>
+              </ul>
+            </div>
+            <div class="visual-card fragment zoom-in">
+              <img src="assets/images/interface_iamge.png" alt="Interfața principală SAT Solver" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section data-thread="0.64" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Arhitectură</div>
+          <h2>Fluxul aplicației</h2>
+          <div class="pipeline fragment fade-up">
+            <div>UI</div><span>→</span><div>Encoder</div><span>→</span><div>CNF</div><span>→</span><div>Solver</div><span>→</span><div>Decode</div><span>→</span><div>Output</div>
+          </div>
+          <div class="cards three fragment fade-up">
+            <div class="card"><h3>Separare modulară</h3><p>Interfața este separată de implementarea fiecărui solver.</p></div>
+            <div class="card"><h3>Worker processes</h3><p>Rulările costisitoare nu blochează funcționarea interfeței.</p></div>
+            <div class="card"><h3>Benchmark-uri <br> <br> </h3><p>Același set de instanțe poate fi analizat prin mai multe configurații.</p></div>
+          </div>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section>
+          <section data-thread="0.71" data-transition="zoom-in convex-out">
+            <div class="slide-kicker">Experiment</div>
+            <h2>Demonstrarea experimentală</h2>
+            <div class="split-40-60">
+              <div class="glass-card fragment fade-right">
+                <h3>Random 3-SAT</h3>
+                <ul>
+                  <li>Planted SAT</li>
+                  <li>Forced UNSAT</li>
+                  <li>Random / Mixed</li>
+                </ul>
+                <p class="small-note">Se compară timpul, statusul, timeout-urile și comportamentul solverelor.</p>
+              </div>
+              <div class="glass-card fragment fade-left">
+                <h3>Metrici urmărite</h3>
+                <ul>
+                  <li>timp mediu de execuție;</li>
+                  <li>solverul cel mai rapid pentru fiecare set;</li>
+                  <li>separarea metodelor complete de cele incomplete.</li>
+                  <li>raportul dintre problemele rezolvate și nerezolvate.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="results-full-slide" data-demo="assets/demos/rezults/index.html" data-thread="0.71" data-transition="zoom-in convex-out">
+            <div class="results-full-panel">
+              <iframe class="demo-frame results-full-frame" data-src="assets/demos/rezults/index.html" data-preload title="Rezultate experimentale SAT"></iframe>
+            </div>
+          </section>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section data-thread="0.85" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Concluzii</div>
+          <h2>Concluzii generale</h2>
+          <ul class="conclusion-list">
+            <li class="fragment fade-right">SAT oferă un cadru comun pentru exprimarea problemelor combinatoriale.</li>
+            <li class="fragment fade-right">Codificarea CNF influențează dificultatea practică a procesului de rezolvare.</li>
+            <li class="fragment fade-right">CDCL poate prezenta un comportament mai robust decât DPLL pe instanțe conflictuale.</li>
+            <li class="fragment fade-right">WalkSAT și ProbSAT pot fi utile pentru identificarea rapidă a soluțiilor SAT.</li>
+            <li class="fragment fade-right">UNKNOWN trebuie separat de UNSAT în metodele incomplete.</li>
+          </ul>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section data-thread="0.93" data-transition="zoom-in convex-out">
+          <div class="slide-kicker">Dezvoltări viitoare</div>
+          <h2>Direcții viitoare</h2>
+          <div class="cards two">
+            <div class="card fragment fade-right"><h3>Aplicație și interfață</h3><p>Funcționalități QoL, filtre, rapoarte automate, salvarea configurațiilor și posibilă versiune web.</p></div>
+            <div class="card fragment fade-left"><h3>Analiză și algoritmi</h3><p>Analiză statistică a algoritmilor mai detaliată, model de selecție automată a solverului și algoritmi hibrizi.</p></div>
+          </div>
+          <p class="small-note fragment fade-up">Direcțiile urmăresc atât îmbunătățirea utilizării, cât și extinderea analizei experimentale.</p>
+        </section>
+
+        <!-- Slide transition: zoom in, convex out -->
+        <section class="final-slide" data-thread="1" data-transition="zoom-in convex-out">
+          <h1>Mulțumim pentru atenție!</h1>
+          <h2>Întrebări?</h2>
+          <p class="subtitle fragment fade-up">SAT · CNF · DPLL · CDCL · WalkSAT · ProbSAT</p>
+          <aside class="notes">Final scurt. Dacă apar întrebări, se poate reveni la slide-urile cu demo-uri sau benchmark-uri.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="dist/plugin/notes.js"></script>
+    <script src="dist/plugin/markdown.js"></script>
+    <script src="dist/plugin/highlight.js"></script>
+    <script src="js/custom.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: "c/t",
+        transition: "slide",
+        transitionSpeed: "slow",
+        backgroundTransition: "fade",
+        controls: true,
+        progress: false,
+        center: true,
+        width: 1280,
+        height: 720,
+        margin: 0.055,
+        viewDistance: 3,
+        preloadIframes: null,
+        autoAnimate: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
 </html>
